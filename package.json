@@ -1,0 +1,13 @@
+{
+  "name": "shopifypaymentmediator",
+  "version": "1.0.0",
+  "description": "",
+  "main": "test-direct.js",
+  "type": "module",
+  "scripts": {
+    "test-local": "node test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
