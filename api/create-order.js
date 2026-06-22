@@ -48,16 +48,25 @@ export default async function handler(req, res) {
     };
 
     const productTitle = title.trim();
-    const lineItem = SHOPIFY_VARIANTS[productTitle] 
-      ? {
-          variant_id: SHOPIFY_VARIANTS[productTitle],
-          quantity: quantity,
-        }
-      : {
-          title: productTitle,
-          price: parsedPrice.toString(), // Shopify expects string for prices
-          quantity: quantity,
-        };
+    
+    let lineItem;
+    if (SHOPIFY_VARIANTS[productTitle]) {
+      lineItem = {
+        variant_id: SHOPIFY_VARIANTS[productTitle],
+        quantity: quantity,
+      };
+      
+      const platformMatch = productTitle.match(/(\[.*?\])/);
+      if (platformMatch) {
+        lineItem.properties = [{ name: "Platform", value: platformMatch[1] }];
+      }
+    } else {
+      lineItem = {
+        title: productTitle,
+        price: parsedPrice.toString(), // Shopify expects string for prices
+        quantity: quantity,
+      };
+    }
 
     const payload = {
       draft_order: {
