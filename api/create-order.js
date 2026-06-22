@@ -41,15 +41,27 @@ export default async function handler(req, res) {
     }
 
     // 3. Create Draft Order Payload
+    const SHOPIFY_VARIANTS = {
+      "Grand Theft Auto VI - (Pre-order) [Windows]": 53243563770122,
+      "Grand Theft Auto VI - (Pre-order) [PS5]": 53243563770122,
+      "Grand Theft Auto VI - (Pre-order) [XBOX]": 53243563770122
+    };
+
+    const productTitle = title.trim();
+    const lineItem = SHOPIFY_VARIANTS[productTitle] 
+      ? {
+          variant_id: SHOPIFY_VARIANTS[productTitle],
+          quantity: quantity,
+        }
+      : {
+          title: productTitle,
+          price: parsedPrice.toString(), // Shopify expects string for prices
+          quantity: quantity,
+        };
+
     const payload = {
       draft_order: {
-        line_items: [
-          {
-            title: title.trim(),
-            price: parsedPrice.toString(), // Shopify expects string for prices
-            quantity: quantity,
-          }
-        ]
+        line_items: [lineItem]
       }
     };
 
